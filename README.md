@@ -16,7 +16,8 @@
   📄 <a href="https://doi.org/10.1109/ICTEST69239.2026.11722793"><b>IEEE paper published in IEEE Xplore</b></a> (co-author, ICTEST 2026)<br>
   🏆 National Champion, Techletics 4.0 &nbsp;·&nbsp; 🏅 Samsung Solve for Tomorrow 2026, Top 40<br>
   📜 2 provisional patents<br>
-  🧪 <a href="#research"><b>6 published research notes with DOIs</b></a>
+  🧮 <a href="#d9"><b>Computer-assisted proof of an open case of the Bateman–Erdős problem (9 points, open since 2009)</b></a><br>
+  🧪 <a href="#research"><b>7 published research notes with DOIs</b></a>
 </p>
 
 <p align="center">
@@ -45,7 +46,13 @@ that catch it, repair it and prove the repair, all without OCR.
 pip install indic-pdf-check unshape seenread   # detect -> recover -> prove
 ```
 
-### 2. Faster and safer LLM systems
+### 2. Mathematics: smallest spread of 9 points
+
+| Project | What it is | Key result | |
+|---|---|---|---|
+| **d9-minimum-diameter** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749328.svg)](https://doi.org/10.5281/zenodo.24749328) | Computer-assisted proof of the smallest possible ratio of largest to smallest distance among 9 points in the plane (the 8-point case was proved in 1999) | D(9) = 2.5692369799…, optimal shape unique; checked by two independently written programs with rigorous rounding (about 53 million boxes each); not yet peer reviewed | [details ↓](#d9) |
+
+### 3. Faster and safer LLM systems
 
 | Project | What it is | Key result | |
 |---|---|---|---|
@@ -139,6 +146,21 @@ Working with **Government Engineering College Idukki** on a system for managing 
 ---
 
 ## 🧪 Research details
+
+<a name="d9"></a>
+### D(9): the smallest spread of 9 points in the plane &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749328.svg)](https://doi.org/10.5281/zenodo.24749328)
+
+Place 9 points in the plane so that the longest distance divided by the shortest is as small as possible. The answer was
+proved for up to 7 points in 1951 (Bateman–Erdős) and for 8 points in 1999 (Bezdek–Fodor); the best 9-point shape has been
+known since 2009 (Cantrell) without a proof. This work proves it is optimal.
+
+- D(9) = 2.56923697995140583463509005463711832539531320317… (D(9)² = 6.6009786591…), and the optimal shape is unique up to similarity
+- Exact existence of the shape by an interval Krawczyk test (90 digits); local uniqueness certificates around all 20 normalised copies
+- Global search: branch-and-bound with outward-rounded arithmetic, done by two independently written programs (52.5M and 53.4M boxes,
+  5–8 minutes on a laptop); an independent re-check of the certificates; every step re-runs with one script
+- Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
+
+[Repository](https://github.com/novain-shibu/d9-minimum-diameter) · [v1.0.0 release](https://github.com/novain-shibu/d9-minimum-diameter/releases/tag/v1.0.0) · MIT (code), CC BY 4.0 (text)
 
 <a name="exact-llm"></a>
 ### exact-llm: bit-exact LLM inference that is also fast &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24137508.svg)](https://doi.org/10.5281/zenodo.24137508)
