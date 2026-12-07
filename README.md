@@ -17,11 +17,34 @@
   🏆 National Champion, Techletics 4.0 &nbsp;·&nbsp; 🏅 Samsung Solve for Tomorrow 2026, Top 40<br>
   📜 2 provisional patents<br>
   🧮 <a href="#d9"><b>Computer-assisted proof of an open case of the Bateman–Erdős problem (9 points, open since 2009)</b></a><br>
-  🧪 <a href="#research"><b>7 published research notes with DOIs</b></a>
+  🧪 <a href="#research"><b>7 published research notes with DOIs</b></a><br>
+  📊 <a href="#figrigor"><b>figrigor: free graphs and statistics for lab data, checked against R</b></a> (<a href="https://novain-shibu.github.io/figrigor/">open the app</a>)
 </p>
 
 <p align="center">
   Featured in <b>The Hindu BusinessLine</b> &nbsp;·&nbsp; <b>Moneycontrol</b> &nbsp;·&nbsp; <b>Malayala Manorama</b> &nbsp;·&nbsp; <b>Mathrubhumi</b> &nbsp;·&nbsp; <b>Samsung Newsroom</b>
+</p>
+
+---
+
+<a name="figrigor"></a>
+## 📊 Product: figrigor
+
+**Paste your lab data. Get a journal-ready graph, the right statistical test, and a sentence you can put in your paper.**
+Free, runs entirely in the browser, and the data never leaves the computer.
+
+<p align="center">
+  <a href="https://novain-shibu.github.io/figrigor/"><img src="https://raw.githubusercontent.com/novain-shibu/figrigor/main/docs/screenshot.png" width="720" alt="figrigor comparing three groups: every data point, mean and SD, significance brackets"></a>
+</p>
+
+| | |
+|---|---|
+| **What it does** | Group comparisons, two-way ANOVA, dose-response (EC50/IC50), regression, counts, survival, SuperPlots, sample size; picks the test, writes the methods text and the R code |
+| **Why trust it** | 43,000+ checks against R and SciPy that anyone can run in the browser; 216 of 216 numbers match R on published datasets; 33 messy real-world spreadsheets read correctly |
+| **Privacy** | No account, no upload, no analytics; works offline as a single HTML file |
+
+<p align="center">
+  <a href="https://novain-shibu.github.io/figrigor/"><b>Open the app</b></a> · <a href="https://github.com/novain-shibu/figrigor">Code (GPL-3.0)</a> · <a href="https://novain-shibu.github.io/figrigor/test.html">Run the checks yourself</a>
 </p>
 
 ---
