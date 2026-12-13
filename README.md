@@ -1,56 +1,94 @@
 <h1 align="center">Novain Shibu</h1>
 
-<p align="center">
-  <b>Founder, AcoustiNode Systems</b> · <b>Performance bug hunter in open-source AI infrastructure</b><br>
-  Embedded systems · AI · IoT
-</p>
+<p align="center"><b>I make widely used open-source infrastructure faster and correct.</b></p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/novain-shibu"><img src="https://img.shields.io/badge/LinkedIn-novain--shibu-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://scholar.google.com/citations?user=jC6KrxIAAAAJ"><img src="https://img.shields.io/badge/Google_Scholar-Novain_Shibu-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar"></a>
   <a href="https://orcid.org/0009-0001-5143-6088"><img src="https://img.shields.io/badge/ORCID-0009--0001--5143--6088-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID"></a>
-  <img src="https://img.shields.io/badge/Open_to-internships_%26_collaborations-2ea44f?style=for-the-badge" alt="Open to internships and collaborations">
 </p>
 
-<p align="center">
-  📄 <a href="https://doi.org/10.1109/ICTEST69239.2026.11722793"><b>IEEE paper published in IEEE Xplore</b></a> (co-author, ICTEST 2026)<br>
-  🏆 National Champion, Techletics 4.0 &nbsp;·&nbsp; 🏅 Samsung Solve for Tomorrow 2026, Top 40<br>
-  📜 2 provisional patents<br>
-  🧮 <a href="#d9"><b>Computer-assisted proof of an open case of the Bateman–Erdős problem (9 points, open since 2009)</b></a><br>
-  ✅ Credited on Erich Friedman's Packing Center: <a href="https://erich-friedman.github.io/packing/maxmin/">9 points (max/min distance)</a> · <a href="https://erich-friedman.github.io/packing/cirRsqu/">3 and 4 circles (sum of radii)</a><br>
-  🧪 <a href="#research"><b>8 published research notes with DOIs</b></a><br>
-  📊 <a href="#figrigor"><b>figrigor: free graphs and statistics for lab data, checked against R</b></a> (<a href="https://novain-shibu.github.io/figrigor/">open the app</a>)
-</p>
+### ⚡ Merged and shipped. Every number links to the proof.
 
-<p align="center">
-  Featured in <b>The Hindu BusinessLine</b> &nbsp;·&nbsp; <b>Moneycontrol</b> &nbsp;·&nbsp; <b>Malayala Manorama</b> &nbsp;·&nbsp; <b>Mathrubhumi</b> &nbsp;·&nbsp; <b>Samsung Newsroom</b>
-</p>
+| Project | Before → after | Proof |
+|---|---|---|
+| **uvicorn** (FastAPI's server), `--reload` startup | **120 s → 0.39 s** (about 300× faster) | [merged PR #3184](https://github.com/Kludex/uvicorn/pull/3184) |
+| **Hugging Face datasets**, datasets with many columns | **15–25 min → ~30 s** | [merged PR #8777](https://github.com/huggingface/datasets/pull/8777) |
+| **Hugging Face Hub**, `hf cache prune` / `hf cache rm` | **79.8 s → 3.3 s** | [shipped by Hugging Face, PR #5118](https://github.com/huggingface/huggingface_hub/pull/5118) |
+| **nats.py** (CNCF), Object Store `get()` on large objects | **107 s → 4.9 s** | [merged PR #1066](https://github.com/nats-io/nats.py/pull/1066) |
+| **redis-py, Prefect, Black, xarray, OmegaConf, Meta FAISS** | crash, silent data-corruption and wrong-result fixes | [all 17 fixes below](#oss) |
+
+**17 fixes merged or shipped** in projects used by millions: 13 PRs merged (uvicorn, redis-py ×5, nats.py ×2, Hugging Face datasets, xarray ×2, Prefect, Black) and 4 fixed by maintainers from my reports (Hugging Face Hub and tokenizers, OmegaConf, Meta FAISS).
+
+### ✅ Checked by others
+
+- Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (with Hanchu Huang, independently) · [3 and 4 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
+- 📄 [IEEE paper in IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) (co-author, ICTEST 2026) · 🥇 National Champion, Techletics 4.0 · 🏅 Samsung Solve for Tomorrow 2026, Top 40 · 📜 2 provisional patents
+- 📰 Featured in Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom
+
+### 🔧 Something slow or wrong in your stack?
+
+Send me the slow call, pipeline or service. I'll measure where the time goes and tell you, free.
+**[Message me on LinkedIn](https://www.linkedin.com/in/novain-shibu)**
 
 ---
 
-<a name="figrigor"></a>
-## 📊 Product: figrigor
+<a name="oss"></a>
+<details>
+<summary><b>🔬 All open-source fixes (17 merged or shipped, 8 under review) and how I find them</b></summary>
 
-**Paste your lab data. Get a journal-ready graph, the right statistical test, and a sentence you can put in your paper.**
-Free, runs entirely in the browser, and the data never leaves the computer.
+I find code that gets slower (or hungrier for memory) much faster than it should as inputs grow, or that gives wrong answers where two implementations should agree, prove it, and send a fix with tests. AI agents help me search; **every number below was re-measured by me**, because most claims don't survive verification.
 
-<p align="center">
-  <a href="https://novain-shibu.github.io/figrigor/"><img src="https://raw.githubusercontent.com/novain-shibu/figrigor/main/docs/screenshot.png" width="720" alt="figrigor comparing three groups: every data point, mean and SD, significance brackets"></a>
-</p>
+> **1 fix shipped by Hugging Face** &nbsp;·&nbsp; **3 bugs fixed by maintainers** (Meta FAISS, Hugging Face tokenizers, OmegaConf) &nbsp;·&nbsp; **13 PRs merged**, into uvicorn (FastAPI's server), redis-py (the official Redis client, 5 PRs), nats.py (the NATS Python client, 2 PRs), Hugging Face datasets, xarray (NumFOCUS, 2 PRs), Prefect and Black (PSF) &nbsp;·&nbsp; **8 more under review** at uvicorn, ONNX, OGX, Meta (PyTorch, FAISS), Hugging Face, dask and CNCF Jaeger
 
-| | |
-|---|---|
-| **What it does** | Group comparisons, two-way ANOVA, dose-response (EC50/IC50), regression, counts, survival, SuperPlots, sample size; picks the test, writes the methods text and the R code |
-| **Why trust it** | 43,000+ checks against R and SciPy that anyone can run in the browser; 216 of 216 numbers match R on published datasets; 33 messy real-world spreadsheets read correctly |
-| **Privacy** | No account, no upload, no analytics; works offline as a single HTML file |
+| | Project | Result | Status |
+|:-:|---|---|---|
+| ✅ | **Hugging Face Hub**<br><sub>`hf cache prune` / `hf cache rm`</sub> | **79.8 s → 3.3 s**<br><sub>10,000-file cache</sub> | ![shipped](badges/shipped-5100.svg) <br><sub>Fixed in 36 h, crediting my suggested fix · [issue #5100](https://github.com/huggingface/huggingface_hub/issues/5100) · [fix #5118](https://github.com/huggingface/huggingface_hub/pull/5118)</sub> |
+| ✅ | **uvicorn** (FastAPI's server)<br><sub>`--reload` startup</sub> | **120 s → 0.39 s**<br><sub>2,000 directories; users reported 2-min startups</sub> | ![merged](badges/pr-3184.svg) <br><sub>Merged by the maintainer · [PR #3184](https://github.com/Kludex/uvicorn/pull/3184)</sub> |
+| ✅ | **redis-py** (official Redis client)<br><sub>sorted-set scores in the default mode</sub> | **Correctness fix**<br><sub>scores came back with 17 digits (`0.1` → `0.10000000000000001`); on a real Redis server 74,109 of 120,618 scores were wrong, 116 after the fix</sub> | ![merged](badges/pr-4427-merged.svg) <br><sub>Merged by the maintainer · [PR #4427](https://github.com/redis/redis-py/pull/4427)</sub> |
+| ✅ | **redis-py** (official Redis client)<br><sub>sorted-set scores with `decode_responses=True`</sub> | **Correctness fix**<br><sub>scores came back as bytes where protocol 2 returns text (`zmpop`, `zdiff`, `zrank`...); checked on a real Redis server and a 3-node cluster</sub> | ![merged](badges/pr-4432-merged.svg) <br><sub>Merged by the maintainer · reported in [issue #4428](https://github.com/redis/redis-py/issues/4428) at the maintainer's request · fixed by [PR #4432](https://github.com/redis/redis-py/pull/4432)</sub> |
+| ✅ | **redis-py** (official Redis client)<br><sub>MultiDB clients (`MultiDBClient` and its pipeline)</sub> | **Crash fix**<br><sub>`slowlog_get()`, `acl_setuser()` and other commands raised `AttributeError` on MultiDB clients, sync and asyncio; checked on a real Redis server</sub> | ![merged](badges/pr-4442-merged.svg) <br><sub>Merged by the maintainer · reported in [issue #4440](https://github.com/redis/redis-py/issues/4440) at the maintainer's request · fixed by [PR #4442](https://github.com/redis/redis-py/pull/4442)</sub> |
+| ✅ | **redis-py** (official Redis client)<br><sub>search through an asyncio pipeline (`pipeline().ft()`)</sub> | **Crash fix**<br><sub>`search()` and `aliaslist()` raised `TypeError` before anything reached the server; found while adding a test the maintainer asked for; checked on a real Redis server</sub> | ![merged](badges/pr-4491-merged.svg) <br><sub>Merged by the maintainer · sent as a separate PR at the maintainer's request · [PR #4491](https://github.com/redis/redis-py/pull/4491)</sub> |
+| ✅ | **redis-py** (official Redis client)<br><sub>search commands in a pipeline (`info`, `profile`, `spellcheck`, `sugget`...)</sub> | **Hang fix**<br><sub>8 search commands parsed the pipeline instead of returning it: `info()`, `profile()`, `spellcheck()` and `config_get()` never returned on a sync pipeline, and asyncio raised `TypeError`; checked on a real Redis server in 4 protocol modes</sub> | ![merged](badges/pr-4499-merged.svg) <br><sub>Merged by the maintainer · sent as a separate PR at the maintainer's request · [PR #4499](https://github.com/redis/redis-py/pull/4499)</sub> |
+| ✅ | **nats.py** (NATS Python client, CNCF)<br><sub>JetStream pull `fetch()` after a server restart</sub> | **Hang fix**<br><sub>fetch stayed stuck after a restart or reconnect (forever with no timeout); on a real server 0 of 20 messages arrived, 20 of 20 in 0.3 s after the fix</sub> | ![merged](badges/pr-1065-merged.svg) <br><sub>Merged by the maintainer · [PR #1065](https://github.com/nats-io/nats.py/pull/1065) · fixes [issue #504](https://github.com/nats-io/nats.py/issues/504), open since 2023</sub> |
+| ✅ | **nats.py** (NATS Python client, CNCF)<br><sub>Object Store `get()` on large objects</sub> | **107 s → 4.9 s**<br><sub>256 MiB object on a real NATS server; download time grew with the square of the size, now linear</sub> | ![merged](badges/pr-1066-merged.svg) <br><sub>Merged by the maintainer · [PR #1066](https://github.com/nats-io/nats.py/pull/1066) · partly addresses [issue #703](https://github.com/nats-io/nats.py/issues/703)</sub> |
+| ✅ | **Hugging Face datasets**<br><sub>loading datasets with many columns</sub> | **15–25 min → ~30 s**<br><sub>real 20,531-column dataset, identical output</sub> | ![merged](badges/pr-8777-merged.svg) <br><sub>Merged by the maintainer · reported in [issue #8776](https://github.com/huggingface/datasets/issues/8776) · fixed by [PR #8777](https://github.com/huggingface/datasets/pull/8777)</sub> |
+| ✅ | **xarray** (NumFOCUS)<br><sub>`.str` methods on text from pandas</sub> | **Crash fix**<br><sub>10 string methods (`split`, `pad`, `format`...) crashed on object-dtype text, e.g. after `DataFrame.to_xarray()`; found by differential fuzzing</sub> | ![merged](badges/pr-11722-merged.svg) <br><sub>Merged by the maintainer · fix with 10 tests · [PR #11722](https://github.com/pydata/xarray/pull/11722)</sub> |
+| ✅ | **xarray** (NumFOCUS)<br><sub>`.str.replace` / `.str.contains` with `case=False`</sub> | **Correctness fix**<br><sub>`replace(..., case=False, regex=False)` silently ignored `case=False`, and `contains` crashed on object-dtype text</sub> | ![merged](badges/pr-11747-merged.svg) <br><sub>Merged by the maintainer · fix with tests · [PR #11747](https://github.com/pydata/xarray/pull/11747)</sub> |
+| ✅ | **Prefect** (workflow orchestration)<br><sub>saving blocks that hold a list of credentials</sub> | **Silent data-corruption fix**<br><sub>18 of 20 saved entries came back wrong; 0 after the fix</sub> | ![merged](badges/pr-23404-merged.svg) <br><sub>Merged by the maintainer · reported with a fix and tests in [issue #23403](https://github.com/PrefectHQ/prefect/issues/23403) · fixed by [PR #23404](https://github.com/PrefectHQ/prefect/pull/23404)</sub> |
+| ✅ | **Black** (PSF, the Python formatter)<br><sub>`# fmt: skip` on an opening bracket</sub> | **Crash fix**<br><sub>Black failed with "produced invalid code" since 26.10.0; bisected to the change that caused it</sub> | ![merged](badges/pr-5538-merged.svg) <br><sub>Merged by the maintainer · fix with a test · [PR #5538](https://github.com/psf/black/pull/5538)</sub> |
+| ✅ | **OmegaConf** (config library under Hydra)<br><sub>`OmegaConf.missing_keys()`</sub> | **Correctness fix**<br><sub>keys containing `.` or `[ ]` were reported with wrong paths, so two missing keys could merge into one</sub> | ![fixed](badges/fixed-1423-maintainer.svg) <br><sub>Reported by me, fixed by the maintainer the next day · [issue #1423](https://github.com/hydra-ecosystem/omegaconf/issues/1423) · [fix #1428](https://github.com/hydra-ecosystem/omegaconf/pull/1428)</sub> |
+| ✅ | **FAISS** (Meta)<br><sub>exact k-NN search called inside a parallel region</sub> | **Silent wrong-results fix**<br><sub>with few queries and a large index, search returned wrong neighbours (nearest distance 0 instead of 4.29); in Meta's own benchmark an IVF-Flat search found 0% of the correct neighbours before the fix, 54% after (the normal level for that setting)</sub> | ![fixed](badges/fixed-5702-meta.svg) <br><sub>Reported by me, fixed by Meta · Meta's regression test cites my report · [issue #5702](https://github.com/facebookresearch/faiss/issues/5702) · [fix #5824](https://github.com/facebookresearch/faiss/pull/5824) · [test](https://github.com/facebookresearch/faiss/commit/8e5843c)</sub> |
+| ✅ | **Hugging Face tokenizers** (v1)<br><sub>loading `ai4bharat/IndicBERTv2-MLM-only`</sub> | **Crash fix**<br><sub>an Indian-language model (25k downloads a month) worked in 0.23.3 but failed on v1 with "keys must not contain NULL", because its vocabulary has NUL-byte tokens</sub> | ![fixed](badges/fixed-2660-hf.svg) <br><sub>Reported by me, fixed by the maintainer the next day · [issue #2660](https://github.com/huggingface/tokenizers/issues/2660) · [fix #2661](https://github.com/huggingface/tokenizers/pull/2661)</sub> |
+| 🐞 | **uvicorn** (FastAPI's server)<br><sub>new zttp HTTP engine</sub> | **Crash fix**<br><sub>`HEAD` requests with non-ASCII URLs got no response; found by differential fuzzing</sub> | ![open](badges/pr-3201.svg) <br><sub>Bug from the day before, reported with a fix · [PR #3201](https://github.com/Kludex/uvicorn/pull/3201)</sub> |
+| 🧮 | **ONNX** (Linux Foundation AI)<br><sub>reference evaluator, `ReduceSumSquare`</sub> | **Correctness fix**<br><sub>32-bit integer input came back as 64-bit, against the spec; found by differential fuzzing</sub> | ![open](badges/pr-8600.svg) <br><sub>Fix with tests · [PR #8600](https://github.com/onnx/onnx/pull/8600)</sub> |
+| 🧲 | **OGX** (formerly Meta's llama-stack)<br><sub>sqlite-vec vector search with a filter</sub> | **Silent wrong-results fix**<br><sub>filtered searches returned too few results, often none (0/10 → 10/10)</sub> | ![open](badges/pr-6779.svg) <br><sub>Reported with a fix and tests · [issue #6778](https://github.com/ogx-ai/ogx/issues/6778) · [PR #6779](https://github.com/ogx-ai/ogx/pull/6779)</sub> |
+| 🧠 | **sentence-transformers**<br><sub>IR evaluator memory</sub> | **20.6 GB → 5.5 GB**<br><sub>real NQ data, 32k queries</sub> | ![open](badges/pr-4148.svg) <br><sub>[PR #4148](https://github.com/huggingface/sentence-transformers/pull/4148)</sub> |
+| 🔎 | **FAISS** (Meta)<br><sub>binary k-NN, single query</sub> | **2.0–3.2× faster**<br><sub>2.02× on real binary embeddings</sub> | ![open](badges/pr-5701.svg) <br><sub>Plus a nested-OpenMP correctness fix · [PR #5701](https://github.com/facebookresearch/faiss/pull/5701) · [benchmarks](https://github.com/novain-shibu/faiss-binary-db-parallel)</sub> |
+| 🔥 | **PyTorch** (Meta)<br><sub>`nn.Module.load_state_dict`</sub> | **159.8 s → 2.8 s**<br><sub>real forecasting model, 10,100 variables</sub> | ![analysis posted](badges/analysis.svg) <br><sub>Root cause of a 5-year-old issue · [analysis on #66787](https://github.com/pytorch/pytorch/issues/66787#issuecomment-6104965595)</sub> |
+| 🧩 | **dask**<br><sub>graph optimization for long pipelines</sub> | **32.2 s → 0.80 s**<br><sub>2,000-operation chain, identical results</sub> | ![proposed](badges/proposed.svg) <br><sub>Fix for a 3-year-old open issue · [comment on #9795](https://github.com/dask/dask/issues/9795#issuecomment-6111306597)</sub> |
+| 🧭 | **Jaeger** (CNCF)<br><sub>trace clock-skew adjuster</sub> | **Correctness fix**<br><sub>follows-from spans wrongly shifted</sub> | ![proposed](badges/proposed.svg) <br><sub>Issue open since 2017 · [proposal on #448](https://github.com/jaegertracing/jaeger/issues/448)</sub> |
 
-<p align="center">
-  <a href="https://novain-shibu.github.io/figrigor/"><b>Open the app</b></a> · <a href="https://github.com/novain-shibu/figrigor">Code (GPL-3.0)</a> · <a href="https://novain-shibu.github.io/figrigor/test.html">Run the checks yourself</a>
-</p>
+<sub>"open", "proposed" and "posted" mean under review, not merged yet.</sub>
 
----
+<details>
+<summary><b>How I find them</b></summary>
+<br>
 
-<a name="research"></a>
+1. **Scaling ladders:** run an operation at sizes 1×, 2×, 4×, 8×… and measure time and peak memory. Anything growing faster than it should is a candidate.
+2. **Differential fuzzing:** send the same random inputs to two implementations that must agree (e.g. uvicorn's HTTP engines) and investigate every difference.
+3. **Invariance checks:** change settings that must not change the answer (batch size, chunk size, order, dtype) and diff the outputs.
+4. **Floor check:** compare real cost with the physical minimum (bytes moved, work done).
+5. **Prove it on real data**, check the fixed version gives identical results, run the project's tests, then report.
+
+One agent once told me it had found a 700× speedup "with 100% confidence". The real number was 59–310×, and my own test harness was wrong twice before I trusted it.
+</details>
+
+</details>
+
+<details>
+<summary><b>🧪 Research: Indian-language PDFs, math proofs, faster and safer LLM systems</b></summary>
+
 ## 🧪 Research
 
 ### 1. Broken text in Indian-language PDFs: found it, measured it, built the fix
@@ -86,59 +124,34 @@ pip install indic-pdf-check unshape seenread   # detect -> recover -> prove
 | **resync-apply** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23393220.svg)](https://doi.org/10.5281/zenodo.23393220) | Lossless copy drafting for AI code editors | 1.29× fewer model passes than Snowflake's SuffixDecoding | [details ↓](#resync-apply) |
 | **prompt-injection-relocation** | Stress test for AI-agent prompt-injection defenses | A gate that stopped 88% of attacks dropped to 28–62% when attacks moved channel | [details ↓](#prompt-injection) |
 
----
-
-## 🔬 Open-source performance & correctness work
-
-I find code that gets slower (or hungrier for memory) much faster than it should as inputs grow, or that gives wrong answers where two implementations should agree, prove it, and send a fix with tests. AI agents help me search; **every number below was re-measured by me**, because most claims don't survive verification.
-
-> **1 fix shipped by Hugging Face** &nbsp;·&nbsp; **3 bugs fixed by maintainers** (Meta FAISS, Hugging Face tokenizers, OmegaConf) &nbsp;·&nbsp; **13 PRs merged**, into uvicorn (FastAPI's server), redis-py (the official Redis client, 5 PRs), nats.py (the NATS Python client, 2 PRs), Hugging Face datasets, xarray (NumFOCUS, 2 PRs), Prefect and Black (PSF) &nbsp;·&nbsp; **9 more under review** at uvicorn, Apache Airflow, ONNX, OGX, Meta (PyTorch, FAISS), Hugging Face, dask and CNCF Jaeger
-
-| | Project | Result | Status |
-|:-:|---|---|---|
-| ✅ | **Hugging Face Hub**<br><sub>`hf cache prune` / `hf cache rm`</sub> | **79.8 s → 3.3 s**<br><sub>10,000-file cache</sub> | ![shipped](badges/shipped-5100.svg) <br><sub>Fixed in 36 h, crediting my suggested fix · [issue #5100](https://github.com/huggingface/huggingface_hub/issues/5100) · [fix #5118](https://github.com/huggingface/huggingface_hub/pull/5118)</sub> |
-| ✅ | **uvicorn** (FastAPI's server)<br><sub>`--reload` startup</sub> | **120 s → 0.39 s**<br><sub>2,000 directories; users reported 2-min startups</sub> | ![merged](badges/pr-3184.svg) <br><sub>Merged by the maintainer · [PR #3184](https://github.com/Kludex/uvicorn/pull/3184)</sub> |
-| ✅ | **redis-py** (official Redis client)<br><sub>sorted-set scores in the default mode</sub> | **Correctness fix**<br><sub>scores came back with 17 digits (`0.1` → `0.10000000000000001`); on a real Redis server 74,109 of 120,618 scores were wrong, 116 after the fix</sub> | ![merged](badges/pr-4427-merged.svg) <br><sub>Merged by the maintainer · [PR #4427](https://github.com/redis/redis-py/pull/4427)</sub> |
-| ✅ | **redis-py** (official Redis client)<br><sub>sorted-set scores with `decode_responses=True`</sub> | **Correctness fix**<br><sub>scores came back as bytes where protocol 2 returns text (`zmpop`, `zdiff`, `zrank`...); checked on a real Redis server and a 3-node cluster</sub> | ![merged](badges/pr-4432-merged.svg) <br><sub>Merged by the maintainer · reported in [issue #4428](https://github.com/redis/redis-py/issues/4428) at the maintainer's request · fixed by [PR #4432](https://github.com/redis/redis-py/pull/4432)</sub> |
-| ✅ | **redis-py** (official Redis client)<br><sub>MultiDB clients (`MultiDBClient` and its pipeline)</sub> | **Crash fix**<br><sub>`slowlog_get()`, `acl_setuser()` and other commands raised `AttributeError` on MultiDB clients, sync and asyncio; checked on a real Redis server</sub> | ![merged](badges/pr-4442-merged.svg) <br><sub>Merged by the maintainer · reported in [issue #4440](https://github.com/redis/redis-py/issues/4440) at the maintainer's request · fixed by [PR #4442](https://github.com/redis/redis-py/pull/4442)</sub> |
-| ✅ | **redis-py** (official Redis client)<br><sub>search through an asyncio pipeline (`pipeline().ft()`)</sub> | **Crash fix**<br><sub>`search()` and `aliaslist()` raised `TypeError` before anything reached the server; found while adding a test the maintainer asked for; checked on a real Redis server</sub> | ![merged](badges/pr-4491-merged.svg) <br><sub>Merged by the maintainer · sent as a separate PR at the maintainer's request · [PR #4491](https://github.com/redis/redis-py/pull/4491)</sub> |
-| ✅ | **redis-py** (official Redis client)<br><sub>search commands in a pipeline (`info`, `profile`, `spellcheck`, `sugget`...)</sub> | **Hang fix**<br><sub>8 search commands parsed the pipeline instead of returning it: `info()`, `profile()`, `spellcheck()` and `config_get()` never returned on a sync pipeline, and asyncio raised `TypeError`; checked on a real Redis server in 4 protocol modes</sub> | ![merged](badges/pr-4499-merged.svg) <br><sub>Merged by the maintainer · sent as a separate PR at the maintainer's request · [PR #4499](https://github.com/redis/redis-py/pull/4499)</sub> |
-| ✅ | **nats.py** (NATS Python client, CNCF)<br><sub>JetStream pull `fetch()` after a server restart</sub> | **Hang fix**<br><sub>fetch stayed stuck after a restart or reconnect (forever with no timeout); on a real server 0 of 20 messages arrived, 20 of 20 in 0.3 s after the fix</sub> | ![merged](badges/pr-1065-merged.svg) <br><sub>Merged by the maintainer · [PR #1065](https://github.com/nats-io/nats.py/pull/1065) · fixes [issue #504](https://github.com/nats-io/nats.py/issues/504), open since 2023</sub> |
-| ✅ | **nats.py** (NATS Python client, CNCF)<br><sub>Object Store `get()` on large objects</sub> | **107 s → 4.9 s**<br><sub>256 MiB object on a real NATS server; download time grew with the square of the size, now linear</sub> | ![merged](badges/pr-1066-merged.svg) <br><sub>Merged by the maintainer · [PR #1066](https://github.com/nats-io/nats.py/pull/1066) · partly addresses [issue #703](https://github.com/nats-io/nats.py/issues/703)</sub> |
-| ✅ | **Hugging Face datasets**<br><sub>loading datasets with many columns</sub> | **15–25 min → ~30 s**<br><sub>real 20,531-column dataset, identical output</sub> | ![merged](badges/pr-8777-merged.svg) <br><sub>Merged by the maintainer · reported in [issue #8776](https://github.com/huggingface/datasets/issues/8776) · fixed by [PR #8777](https://github.com/huggingface/datasets/pull/8777)</sub> |
-| ✅ | **xarray** (NumFOCUS)<br><sub>`.str` methods on text from pandas</sub> | **Crash fix**<br><sub>10 string methods (`split`, `pad`, `format`...) crashed on object-dtype text, e.g. after `DataFrame.to_xarray()`; found by differential fuzzing</sub> | ![merged](badges/pr-11722-merged.svg) <br><sub>Merged by the maintainer · fix with 10 tests · [PR #11722](https://github.com/pydata/xarray/pull/11722)</sub> |
-| ✅ | **xarray** (NumFOCUS)<br><sub>`.str.replace` / `.str.contains` with `case=False`</sub> | **Correctness fix**<br><sub>`replace(..., case=False, regex=False)` silently ignored `case=False`, and `contains` crashed on object-dtype text</sub> | ![merged](badges/pr-11747-merged.svg) <br><sub>Merged by the maintainer · fix with tests · [PR #11747](https://github.com/pydata/xarray/pull/11747)</sub> |
-| ✅ | **Prefect** (workflow orchestration)<br><sub>saving blocks that hold a list of credentials</sub> | **Silent data-corruption fix**<br><sub>18 of 20 saved entries came back wrong; 0 after the fix</sub> | ![merged](badges/pr-23404-merged.svg) <br><sub>Merged by the maintainer · reported with a fix and tests in [issue #23403](https://github.com/PrefectHQ/prefect/issues/23403) · fixed by [PR #23404](https://github.com/PrefectHQ/prefect/pull/23404)</sub> |
-| ✅ | **Black** (PSF, the Python formatter)<br><sub>`# fmt: skip` on an opening bracket</sub> | **Crash fix**<br><sub>Black failed with "produced invalid code" since 26.10.0; bisected to the change that caused it</sub> | ![merged](badges/pr-5538-merged.svg) <br><sub>Merged by the maintainer · fix with a test · [PR #5538](https://github.com/psf/black/pull/5538)</sub> |
-| ✅ | **OmegaConf** (config library under Hydra)<br><sub>`OmegaConf.missing_keys()`</sub> | **Correctness fix**<br><sub>keys containing `.` or `[ ]` were reported with wrong paths, so two missing keys could merge into one</sub> | ![fixed](badges/fixed-1423-maintainer.svg) <br><sub>Reported by me, fixed by the maintainer the next day · [issue #1423](https://github.com/hydra-ecosystem/omegaconf/issues/1423) · [fix #1428](https://github.com/hydra-ecosystem/omegaconf/pull/1428)</sub> |
-| ✅ | **FAISS** (Meta)<br><sub>exact k-NN search called inside a parallel region</sub> | **Silent wrong-results fix**<br><sub>with few queries and a large index, search returned wrong neighbours (nearest distance 0 instead of 4.29); in Meta's own benchmark an IVF-Flat search found 0% of the correct neighbours before the fix, 54% after (the normal level for that setting)</sub> | ![fixed](badges/fixed-5702-meta.svg) <br><sub>Reported by me, fixed by Meta · Meta's regression test cites my report · [issue #5702](https://github.com/facebookresearch/faiss/issues/5702) · [fix #5824](https://github.com/facebookresearch/faiss/pull/5824) · [test](https://github.com/facebookresearch/faiss/commit/8e5843c)</sub> |
-| ✅ | **Hugging Face tokenizers** (v1)<br><sub>loading `ai4bharat/IndicBERTv2-MLM-only`</sub> | **Crash fix**<br><sub>an Indian-language model (25k downloads a month) worked in 0.23.3 but failed on v1 with "keys must not contain NULL", because its vocabulary has NUL-byte tokens</sub> | ![fixed](badges/fixed-2660-hf.svg) <br><sub>Reported by me, fixed by the maintainer the next day · [issue #2660](https://github.com/huggingface/tokenizers/issues/2660) · [fix #2661](https://github.com/huggingface/tokenizers/pull/2661)</sub> |
-| 🐞 | **uvicorn** (FastAPI's server)<br><sub>new zttp HTTP engine</sub> | **Crash fix**<br><sub>`HEAD` requests with non-ASCII URLs got no response; found by differential fuzzing</sub> | ![open](badges/pr-3201.svg) <br><sub>Bug from the day before, reported with a fix · [PR #3201](https://github.com/Kludex/uvicorn/pull/3201)</sub> |
-| 🌀 | **Apache Airflow**<br><sub>Graph view for large task groups</sub> | **10.3 s → 1.15 s**<br><sub>two task groups of 800 tasks, identical output</sub> | ![open](badges/pr-74574.svg) <br><sub>[PR #74574](https://github.com/apache/airflow/pull/74574)</sub> |
-| 🧮 | **ONNX** (Linux Foundation AI)<br><sub>reference evaluator, `ReduceSumSquare`</sub> | **Correctness fix**<br><sub>32-bit integer input came back as 64-bit, against the spec; found by differential fuzzing</sub> | ![open](badges/pr-8600.svg) <br><sub>Fix with tests · [PR #8600](https://github.com/onnx/onnx/pull/8600)</sub> |
-| 🧲 | **OGX** (formerly Meta's llama-stack)<br><sub>sqlite-vec vector search with a filter</sub> | **Silent wrong-results fix**<br><sub>filtered searches returned too few results, often none (0/10 → 10/10)</sub> | ![open](badges/pr-6779.svg) <br><sub>Reported with a fix and tests · [issue #6778](https://github.com/ogx-ai/ogx/issues/6778) · [PR #6779](https://github.com/ogx-ai/ogx/pull/6779)</sub> |
-| 🧠 | **sentence-transformers**<br><sub>IR evaluator memory</sub> | **20.6 GB → 5.5 GB**<br><sub>real NQ data, 32k queries</sub> | ![open](badges/pr-4148.svg) <br><sub>[PR #4148](https://github.com/huggingface/sentence-transformers/pull/4148)</sub> |
-| 🔎 | **FAISS** (Meta)<br><sub>binary k-NN, single query</sub> | **2.0–3.2× faster**<br><sub>2.02× on real binary embeddings</sub> | ![open](badges/pr-5701.svg) <br><sub>Plus a nested-OpenMP correctness fix · [PR #5701](https://github.com/facebookresearch/faiss/pull/5701) · [benchmarks](https://github.com/novain-shibu/faiss-binary-db-parallel)</sub> |
-| 🔥 | **PyTorch** (Meta)<br><sub>`nn.Module.load_state_dict`</sub> | **159.8 s → 2.8 s**<br><sub>real forecasting model, 10,100 variables</sub> | ![analysis posted](badges/analysis.svg) <br><sub>Root cause of a 5-year-old issue · [analysis on #66787](https://github.com/pytorch/pytorch/issues/66787#issuecomment-6104965595)</sub> |
-| 🧩 | **dask**<br><sub>graph optimization for long pipelines</sub> | **32.2 s → 0.80 s**<br><sub>2,000-operation chain, identical results</sub> | ![proposed](badges/proposed.svg) <br><sub>Fix for a 3-year-old open issue · [comment on #9795](https://github.com/dask/dask/issues/9795#issuecomment-6111306597)</sub> |
-| 🧭 | **Jaeger** (CNCF)<br><sub>trace clock-skew adjuster</sub> | **Correctness fix**<br><sub>follows-from spans wrongly shifted</sub> | ![proposed](badges/proposed.svg) <br><sub>Issue open since 2017 · [proposal on #448](https://github.com/jaegertracing/jaeger/issues/448)</sub> |
-
-<sub>"open", "proposed" and "posted" mean under review, not merged yet.</sub>
-
-<details>
-<summary><b>How I find them</b></summary>
-<br>
-
-1. **Scaling ladders:** run an operation at sizes 1×, 2×, 4×, 8×… and measure time and peak memory. Anything growing faster than it should is a candidate.
-2. **Differential fuzzing:** send the same random inputs to two implementations that must agree (e.g. uvicorn's HTTP engines) and investigate every difference.
-3. **Invariance checks:** change settings that must not change the answer (batch size, chunk size, order, dtype) and diff the outputs.
-4. **Floor check:** compare real cost with the physical minimum (bytes moved, work done).
-5. **Prove it on real data**, check the fixed version gives identical results, run the project's tests, then report.
-
-One agent once told me it had found a 700× speedup "with 100% confidence". The real number was 59–310×, and my own test harness was wrong twice before I trusted it.
 </details>
 
----
+<details>
+<summary><b>📊 Product: figrigor, free graphs and statistics for lab data, checked against R</b></summary>
+
+## 📊 Product: figrigor
+
+**Paste your lab data. Get a journal-ready graph, the right statistical test, and a sentence you can put in your paper.**
+Free, runs entirely in the browser, and the data never leaves the computer.
+
+<p align="center">
+  <a href="https://novain-shibu.github.io/figrigor/"><img src="https://raw.githubusercontent.com/novain-shibu/figrigor/main/docs/screenshot.png" width="720" alt="figrigor comparing three groups: every data point, mean and SD, significance brackets"></a>
+</p>
+
+| | |
+|---|---|
+| **What it does** | Group comparisons, two-way ANOVA, dose-response (EC50/IC50), regression, counts, survival, SuperPlots, sample size; picks the test, writes the methods text and the R code |
+| **Why trust it** | 43,000+ checks against R and SciPy that anyone can run in the browser; 216 of 216 numbers match R on published datasets; 33 messy real-world spreadsheets read correctly |
+| **Privacy** | No account, no upload, no analytics; works offline as a single HTML file |
+
+<p align="center">
+  <a href="https://novain-shibu.github.io/figrigor/"><b>Open the app</b></a> · <a href="https://github.com/novain-shibu/figrigor">Code (GPL-3.0)</a> · <a href="https://novain-shibu.github.io/figrigor/test.html">Run the checks yourself</a>
+</p>
+
+</details>
+
+<details>
+<summary><b>🌊 Hardware: AcoustiNode Systems and the dam management project</b></summary>
 
 ## 🌊 AcoustiNode Systems
 
@@ -157,21 +170,10 @@ Working with **Government Engineering College Idukki** on a system for managing 
 
 - Co-inventor, provisional patent for the **dam cascade management system**
 
----
+</details>
 
-## 🏆 Recognition
-
-| | |
-|---|---|
-| 🥇 | **1st place**, Techletics 4.0 national competition |
-| 🏅 | **Top 40 national semi-finalist**, Samsung Solve for Tomorrow 2026 |
-| 📜 | **2 provisional patents** |
-| 📄 | **Co-author, IEEE paper**: *IoT-Based Resilient Monitoring Framework for Real-Time Safety of Interconnected Dams*, ICTEST 2026 · [IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) |
-| 📰 | Featured in **Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom** and more |
-
----
-
-## 🧪 Research details
+<details>
+<summary><b>📚 Research details</b></summary>
 
 <a name="d9"></a>
 ### D(9): the smallest spread of 9 points in the plane &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749328.svg)](https://doi.org/10.5281/zenodo.24749328)
@@ -312,6 +314,8 @@ against real engines, and applied it to choosing drafters during RL training.
 - A defense gate that stopped **88%** of attacks where they were originally placed dropped to **28–62%** in 10 of 16 channel types
 - A redesigned gate held **91–100%** in 14 of 16 (weak spot: delegated sources)
 - Offline replay, reproducible in about 5 minutes
+
+</details>
 
 ---
 
