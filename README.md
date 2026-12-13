@@ -22,13 +22,13 @@
 
 ### ✅ Checked by others
 
-- Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (with Hanchu Huang, independently) · [3 and 4 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
+- Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (also proved independently by Hanchu Huang) · [3 and 4 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
 - 📄 [IEEE paper in IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) (co-author, ICTEST 2026) · 🥇 National Champion, Techletics 4.0 · 🏅 Samsung Solve for Tomorrow 2026, Top 40 · 📜 2 provisional patents
 - 📰 Featured in Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom
 
 ### 🔧 Something slow or wrong in your stack?
 
-Send me the slow call, pipeline or service. I'll measure where the time goes and tell you, free.
+Send me the slow call, pipeline or service. I'll measure where the time goes and tell you, free. Then a fix with tests, if you want one.
 **[Message me on LinkedIn](https://www.linkedin.com/in/novain-shibu)**
 
 ---
@@ -331,7 +331,7 @@ against real engines, and applied it to choosing drafters during RL training.
 ---
 
 <p align="center">
-  <b>Open to internships and collaborations</b> in AI infrastructure, performance engineering and embedded/IoT,<br>
+  <b>Open to paid performance work and collaborations</b> in AI infrastructure, performance engineering and embedded/IoT,<br>
   and to being told I'm wrong about something.<br><br>
   <a href="https://www.linkedin.com/in/novain-shibu">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=jC6KrxIAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0009-0001-5143-6088">ORCID</a> · Student: Computer Science with Physics, Chemistry and Maths
 </p>
