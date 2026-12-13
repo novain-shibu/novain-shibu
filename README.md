@@ -22,7 +22,7 @@
 
 ### ✅ Checked by others
 
-- Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (also proved independently by Hanchu Huang) · [3 and 4 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
+- Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (also proved independently by Hanchu Huang) · [3, 4 and 5 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
 - 📄 [IEEE paper in IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) (co-author, ICTEST 2026) · 🥇 National Champion, Techletics 4.0 · 🏅 Samsung Solve for Tomorrow 2026, Top 40 · 📜 2 provisional patents
 - 📰 Featured in Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom
 
@@ -113,7 +113,7 @@ pip install indic-pdf-check unshape seenread   # detect -> recover -> prove
 | Project | What it is | Key result | |
 |---|---|---|---|
 | **d9-minimum-diameter** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749328.svg)](https://doi.org/10.5281/zenodo.24749328) | Computer-assisted proof of the smallest possible ratio of largest to smallest distance among 9 points in the plane (the 8-point case was proved in 1999) | D(9) = 2.5692369799…, optimal shape unique; checked by two independently written programs with rigorous rounding (about 53 million boxes each); not yet peer reviewed | [details ↓](#d9) |
-| **sum-of-radii-n3-n4** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146095.svg)](https://doi.org/10.5281/zenodo.25146095) | Computer-assisted proofs of the largest possible sum of radii of 3 and 4 circles in a square (best packings known since 2011, unproved) | 0.7962874561… (3 circles) and 1.0067884746… (4 circles), exact closed forms; every box re-checked with exact fractions by an independent verifier; not yet peer reviewed | [details ↓](#sumradii) |
+| **sum-of-radii** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25157936.svg)](https://doi.org/10.5281/zenodo.25157936) | Computer-assisted proofs of the largest possible sum of radii of 3, 4 and 5 circles in a square (best packings known since 2011, unproved) | 0.7962874561… (3 circles), 1.0067884746… (4 circles) and (3 + √2)/4 = 1.1035533905… (5 circles), exact closed forms; every box re-checked with exact fractions by an independent verifier; not yet peer reviewed | [details ↓](#sumradii) |
 
 ### 3. Faster and safer LLM systems
 
@@ -192,19 +192,19 @@ known since 2009 (Cantrell) without a proof. This work proves it is optimal.
 [Repository](https://github.com/novain-shibu/d9-minimum-diameter) · [v1.0.0 release](https://github.com/novain-shibu/d9-minimum-diameter/releases/tag/v1.0.0) · MIT (code), CC BY 4.0 (text)
 
 <a name="sumradii"></a>
-### Largest sum of radii of 3 and 4 circles in a square &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146095.svg)](https://doi.org/10.5281/zenodo.25146095)
+### Largest sum of radii of 3, 4 and 5 circles in a square &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25157936.svg)](https://doi.org/10.5281/zenodo.25157936)
 
 Place n circles inside a unit square without overlap so that their radii add up to as much as possible. The best
-packings for 3 and 4 circles were found by Cantrell in 2011, without a proof. This work proves they are optimal.
+packings for 3, 4 and 5 circles were found by Cantrell in 2011, without a proof. This work proves they are optimal.
 
-- 3 circles: 4 − 3/√2 − √(4 − 2√2) = 0.79628745614796…; 4 circles: 6 − 2√2 − 2√(4 − 2√2) = 1.00678847466902…
+- 3 circles: 4 − 3/√2 − √(4 − 2√2) = 0.79628745614796…; 4 circles: 6 − 2√2 − 2√(4 − 2√2) = 1.00678847466902…; 5 circles: (3 + √2)/4 = 1.10355339059327…
 - The packings are checked exactly, in exact algebraic numbers; a local certificate covers everything near the optimum
 - Global search: for fixed centres the best radii are a linear program, so one set of dual prices bounds a whole box of
-  positions (77,834 boxes for 3 circles, 386,578 for 4); an independent verifier re-checks every box with exact fractions in under a minute
-- Listed on Erich Friedman's page as "Proved by Novain Shibu in December 2026" for 3 and 4 circles: [Circles in Squares (sum of radii)](https://erich-friedman.github.io/packing/cirRsqu/)
+  positions (77,834 boxes for 3 circles, 386,578 for 4, 30,864,394 for 5); an independent verifier re-checks every box with exact fractions (under a minute for 3 and 4, about 30 minutes for 5)
+- Listed on Erich Friedman's page as "Proved by Novain Shibu in December 2026" for 3, 4 and 5 circles: [Circles in Squares (sum of radii)](https://erich-friedman.github.io/packing/cirRsqu/)
 - Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
 
-[Repository](https://github.com/novain-shibu/sum-of-radii-n3-n4) · [v1.0.0 release](https://github.com/novain-shibu/sum-of-radii-n3-n4/releases/tag/v1.0.0) · MIT (code), CC BY 4.0 (text)
+[Repository](https://github.com/novain-shibu/sum-of-radii) · [v1.1.0 release](https://github.com/novain-shibu/sum-of-radii/releases/tag/v1.1.0) · MIT (code), CC BY 4.0 (text)
 
 <a name="exact-llm"></a>
 ### exact-llm: bit-exact LLM inference that is also fast &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24137508.svg)](https://doi.org/10.5281/zenodo.24137508)
