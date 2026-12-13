@@ -17,6 +17,7 @@
   🏆 National Champion, Techletics 4.0 &nbsp;·&nbsp; 🏅 Samsung Solve for Tomorrow 2026, Top 40<br>
   📜 2 provisional patents<br>
   🧮 <a href="#d9"><b>Computer-assisted proof of an open case of the Bateman–Erdős problem (9 points, open since 2009)</b></a><br>
+  ✅ Credited on Erich Friedman's Packing Center: <a href="https://erich-friedman.github.io/packing/maxmin/">9 points (max/min distance)</a> · <a href="https://erich-friedman.github.io/packing/cirRsqu/">3 and 4 circles (sum of radii)</a><br>
   🧪 <a href="#research"><b>8 published research notes with DOIs</b></a><br>
   📊 <a href="#figrigor"><b>figrigor: free graphs and statistics for lab data, checked against R</b></a> (<a href="https://novain-shibu.github.io/figrigor/">open the app</a>)
 </p>
@@ -183,6 +184,7 @@ known since 2009 (Cantrell) without a proof. This work proves it is optimal.
 - Exact existence of the shape by an interval Krawczyk test (90 digits); local uniqueness certificates around all 20 normalised copies
 - Global search: branch-and-bound with outward-rounded arithmetic, done by two independently written programs (52.5M and 53.4M boxes,
   5–8 minutes on a laptop); an independent re-check of the certificates; every step re-runs with one script
+- Listed on Erich Friedman's page as "Proved by Novain Shibu and Hanchu Huang independently in December 2026": [Minimizing the Ratio of Maximum to Minimum Distance](https://erich-friedman.github.io/packing/maxmin/)
 - Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
 
 [Repository](https://github.com/novain-shibu/d9-minimum-diameter) · [v1.0.0 release](https://github.com/novain-shibu/d9-minimum-diameter/releases/tag/v1.0.0) · MIT (code), CC BY 4.0 (text)
@@ -197,6 +199,7 @@ packings for 3 and 4 circles were found by Cantrell in 2011, without a proof. Th
 - The packings are checked exactly, in exact algebraic numbers; a local certificate covers everything near the optimum
 - Global search: for fixed centres the best radii are a linear program, so one set of dual prices bounds a whole box of
   positions (77,834 boxes for 3 circles, 386,578 for 4); an independent verifier re-checks every box with exact fractions in under a minute
+- Listed on Erich Friedman's page as "Proved by Novain Shibu in December 2026" for 3 and 4 circles: [Circles in Squares (sum of radii)](https://erich-friedman.github.io/packing/cirRsqu/)
 - Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
 
 [Repository](https://github.com/novain-shibu/sum-of-radii-n3-n4) · [v1.0.0 release](https://github.com/novain-shibu/sum-of-radii-n3-n4/releases/tag/v1.0.0) · MIT (code), CC BY 4.0 (text)
