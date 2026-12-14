@@ -16,7 +16,7 @@
 | **Hugging Face datasets**, datasets with many columns | **15–25 min → ~30 s** | [merged PR #8777](https://github.com/huggingface/datasets/pull/8777) |
 | **Hugging Face Hub**, `hf cache prune` / `hf cache rm` | **79.8 s → 3.3 s** | [shipped by Hugging Face, PR #5118](https://github.com/huggingface/huggingface_hub/pull/5118) |
 | **nats.py** (CNCF), Object Store `get()` on large objects | **107 s → 4.9 s** | [merged PR #1066](https://github.com/nats-io/nats.py/pull/1066) |
-| **redis-py, Prefect, Black, xarray, OmegaConf, Meta FAISS** | crash, silent data-corruption and wrong-result fixes | [all 17 fixes below](#oss) |
+| **redis-py, Prefect, Black, xarray, OmegaConf, Meta FAISS** | crash, silent data-corruption and wrong-result fixes | [all 18 fixes below](#oss) |
 
 **18 fixes merged or shipped** in projects used by millions: 14 PRs merged (uvicorn, redis-py ×5, nats.py ×2, Hugging Face datasets, xarray ×2, Prefect, Black, kombu) and 4 fixed by maintainers from my reports (Hugging Face Hub and tokenizers, OmegaConf, Meta FAISS).
 
