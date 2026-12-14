@@ -22,6 +22,7 @@
 
 ### ✅ Checked by others
 
+- My uvicorn fix is in the official [uvicorn 0.55.0 release notes](https://github.com/Kludex/uvicorn/releases/tag/0.55.0): "With 2,000 matching directories, resolving the patterns went from 120 s to 0.39 s." (uvicorn: hundreds of millions of downloads a month, [pypistats](https://pypistats.org/packages/uvicorn))
 - Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (also proved independently by Hanchu Huang) · [3, 4 and 5 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
 - 📄 [IEEE paper in IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) (co-author, ICTEST 2026) · 🥇 National Champion, Techletics 4.0 · 🏅 Samsung Solve for Tomorrow 2026, Top 40 · 📜 2 provisional patents
 - 📰 Featured in Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom
