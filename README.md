@@ -182,7 +182,7 @@ Working with **Government Engineering College Idukki** on a system for managing 
 
 Place 9 points in the plane so that the longest distance divided by the shortest is as small as possible. The answer was
 proved for up to 7 points in 1951 (Bateman–Erdős) and for 8 points in 1999 (Bezdek–Fodor); the best 9-point shape has been
-known since 2009 (Cantrell) without a proof. This work proves it is optimal.
+known since 2005 (Daróczy-Kiss; also Cantrell, 2009) without a proof. This work proves it is optimal.
 
 - D(9) = 2.56923697995140583463509005463711832539531320317… (D(9)² = 6.6009786591…), and the optimal shape is unique up to similarity
 - Exact existence of the shape by an interval Krawczyk test (90 digits); local uniqueness certificates around all 20 normalised copies
