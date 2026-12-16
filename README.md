@@ -23,6 +23,7 @@
 ### ✅ Checked by others
 
 - My uvicorn fix is in the official [uvicorn 0.55.0 release notes](https://github.com/Kludex/uvicorn/releases/tag/0.55.0): "With 2,000 matching directories, resolving the patterns went from 120 s to 0.39 s." (uvicorn: hundreds of millions of downloads a month, [pypistats](https://pypistats.org/packages/uvicorn))
+- My 9-point proof is cited on Wolfram MathWorld: [Circle Packing](https://mathworld.wolfram.com/CirclePacking.html) (next to Hanchu Huang's independent proof)
 - Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (also proved independently by Hanchu Huang) · [3, 4 and 5 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
 - 📄 [IEEE paper in IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) (co-author, ICTEST 2026) · 🥇 National Champion, Techletics 4.0 · 🏅 Samsung Solve for Tomorrow 2026, Top 40 · 📜 2 provisional patents
 - 📰 Featured in Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom
@@ -188,6 +189,7 @@ known since 2005 (Daróczy-Kiss; also Cantrell, 2009) without a proof. This work
 - Exact existence of the shape by an interval Krawczyk test (90 digits); local uniqueness certificates around all 20 normalised copies
 - Global search: branch-and-bound with outward-rounded arithmetic, done by two independently written programs (52.5M and 53.4M boxes,
   5–8 minutes on a laptop); an independent re-check of the certificates; every step re-runs with one script
+- Cited on Wolfram MathWorld: "Shibu (2026) independently reports a computer-assisted proof of the value of D₉ and uniqueness up to isometry, using code written with AI assistance" ([Circle Packing](https://mathworld.wolfram.com/CirclePacking.html))
 - Listed on Erich Friedman's page as "Proved by Novain Shibu and Hanchu Huang independently in December 2026": [Minimizing the Ratio of Maximum to Minimum Distance](https://erich-friedman.github.io/packing/maxmin/)
 - Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
 
