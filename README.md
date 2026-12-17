@@ -23,7 +23,7 @@
 ### ✅ Checked by others
 
 - My uvicorn fix is in the official [uvicorn 0.55.0 release notes](https://github.com/Kludex/uvicorn/releases/tag/0.55.0): "With 2,000 matching directories, resolving the patterns went from 120 s to 0.39 s." (uvicorn: hundreds of millions of downloads a month, [pypistats](https://pypistats.org/packages/uvicorn))
-- My 9-point proof is cited on Wolfram MathWorld: [Circle Packing](https://mathworld.wolfram.com/CirclePacking.html) (next to Hanchu Huang's independent proof)
+- Two of my proofs are cited on Wolfram MathWorld: [Circle Packing](https://mathworld.wolfram.com/CirclePacking.html): the 9-point distance problem (next to Hanchu Huang's independent proof) and the largest sum of radii of 3, 4 and 5 circles in a square
 - Credited on Erich Friedman's Packing Center: [9 points, max/min distance](https://erich-friedman.github.io/packing/maxmin/) (also proved independently by Hanchu Huang) · [3, 4 and 5 circles, sum of radii](https://erich-friedman.github.io/packing/cirRsqu/)
 - 📄 [IEEE paper in IEEE Xplore](https://doi.org/10.1109/ICTEST69239.2026.11722793) (co-author, ICTEST 2026) · 🥇 National Champion, Techletics 4.0 · 🏅 Samsung Solve for Tomorrow 2026, Top 40 · 📜 2 provisional patents
 - 📰 Featured in Moneycontrol, The Hindu BusinessLine, EdexLive, Mathrubhumi, Manorama, Analytics India Magazine, Samsung Newsroom
@@ -189,7 +189,7 @@ known since 2005 (Daróczy-Kiss; also Cantrell, 2009) without a proof. This work
 - Exact existence of the shape by an interval Krawczyk test (90 digits); local uniqueness certificates around all 20 normalised copies
 - Global search: branch-and-bound with outward-rounded arithmetic, done by two independently written programs (52.5M and 53.4M boxes,
   5–8 minutes on a laptop); an independent re-check of the certificates; every step re-runs with one script
-- Cited on Wolfram MathWorld: "Shibu (2026) independently reports a computer-assisted proof of the value of D₉ and uniqueness up to isometry, using code written with AI assistance" ([Circle Packing](https://mathworld.wolfram.com/CirclePacking.html))
+- Cited on Wolfram MathWorld: "Shibu (2026a) independently reports a computer-assisted proof of the value of D₉ and uniqueness up to isometry" ([Circle Packing](https://mathworld.wolfram.com/CirclePacking.html), which also notes that the code was written with AI assistance)
 - Listed on Erich Friedman's page as "Proved by Novain Shibu and Hanchu Huang independently in December 2026": [Minimizing the Ratio of Maximum to Minimum Distance](https://erich-friedman.github.io/packing/maxmin/)
 - Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
 
@@ -205,6 +205,7 @@ packings for 3, 4 and 5 circles were found by Cantrell in 2011, without a proof.
 - The packings are checked exactly, in exact algebraic numbers; a local certificate covers everything near the optimum
 - Global search: for fixed centres the best radii are a linear program, so one set of dual prices bounds a whole box of
   positions (77,834 boxes for 3 circles, 386,578 for 4, 30,864,394 for 5); an independent verifier re-checks every box with exact fractions (under a minute for 3 and 4, about 30 minutes for 5)
+- Cited on Wolfram MathWorld: "Shibu (2026b) reports computer-assisted proofs of optimality for all three packings" ([Circle Packing](https://mathworld.wolfram.com/CirclePacking.html), which also notes the AI coding assistant); the packings were found by David W. Cantrell in 2011
 - Listed on Erich Friedman's page as "Proved by Novain Shibu in December 2026" for 3, 4 and 5 circles: [Circles in Squares (sum of radii)](https://erich-friedman.github.io/packing/cirRsqu/)
 - Honest limits: computer-assisted and not yet peer reviewed; independent checks are welcome
 
