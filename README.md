@@ -16,9 +16,9 @@
 | **Hugging Face datasets**, datasets with many columns | **15–25 min → ~30 s** | [merged PR #8777](https://github.com/huggingface/datasets/pull/8777) |
 | **Hugging Face Hub**, `hf cache prune` / `hf cache rm` | **79.8 s → 3.3 s** | [shipped by Hugging Face, PR #5118](https://github.com/huggingface/huggingface_hub/pull/5118) |
 | **nats.py** (CNCF), Object Store `get()` on large objects | **107 s → 4.9 s** | [merged PR #1066](https://github.com/nats-io/nats.py/pull/1066) |
-| **redis-py, Prefect, Black, xarray, OmegaConf, Meta FAISS** | crash, silent data-corruption and wrong-result fixes | [all 19 fixes below](#oss) |
+| **redis-py, Prefect, Black, xarray, Polars, OmegaConf, Meta FAISS** | crash, silent data-corruption and wrong-result fixes | [all 20 fixes below](#oss) |
 
-**19 fixes merged or shipped** in projects used by millions: 15 PRs merged (uvicorn, redis-py ×5, nats.py ×2, Hugging Face datasets and sentence-transformers, xarray ×2, Prefect, Black, kombu) and 4 fixed by maintainers from my reports (Hugging Face Hub and tokenizers, OmegaConf, Meta FAISS).
+**20 fixes merged or shipped** in projects used by millions: 15 PRs merged (uvicorn, redis-py ×5, nats.py ×2, Hugging Face datasets and sentence-transformers, xarray ×2, Prefect, Black, kombu) and 5 fixed by maintainers from my reports (Hugging Face Hub and tokenizers, Polars, OmegaConf, Meta FAISS).
 
 ### ✅ Checked by others
 
@@ -37,11 +37,11 @@ Send me the slow call, pipeline or service. I'll measure where the time goes and
 
 <a name="oss"></a>
 <details>
-<summary><b>🔬 All open-source fixes (19 merged or shipped, 7 under review) and how I find them</b></summary>
+<summary><b>🔬 All open-source fixes (20 merged or shipped, 7 under review) and how I find them</b></summary>
 
 I find code that gets slower (or hungrier for memory) much faster than it should as inputs grow, or that gives wrong answers where two implementations should agree, prove it, and send a fix with tests. AI agents help me search; **every number below was re-measured by me**, because most claims don't survive verification.
 
-> **1 fix shipped by Hugging Face** &nbsp;·&nbsp; **3 bugs fixed by maintainers** (Meta FAISS, Hugging Face tokenizers, OmegaConf) &nbsp;·&nbsp; **15 PRs merged**, into uvicorn (FastAPI's server), redis-py (the official Redis client, 5 PRs), nats.py (the NATS Python client, 2 PRs), Hugging Face datasets and sentence-transformers, xarray (NumFOCUS, 2 PRs), Prefect, Black (PSF) and kombu (Celery) &nbsp;·&nbsp; **7 more under review** at uvicorn, ONNX, OGX, Meta (PyTorch, FAISS), dask and CNCF Jaeger
+> **1 fix shipped by Hugging Face** &nbsp;·&nbsp; **4 bugs fixed by maintainers** (Meta FAISS, Polars, Hugging Face tokenizers, OmegaConf) &nbsp;·&nbsp; **15 PRs merged**, into uvicorn (FastAPI's server), redis-py (the official Redis client, 5 PRs), nats.py (the NATS Python client, 2 PRs), Hugging Face datasets and sentence-transformers, xarray (NumFOCUS, 2 PRs), Prefect, Black (PSF) and kombu (Celery) &nbsp;·&nbsp; **7 more under review** at uvicorn, ONNX, OGX, Meta (PyTorch, FAISS), dask and CNCF Jaeger
 
 | | Project | Result | Status |
 |:-:|---|---|---|
@@ -63,6 +63,7 @@ I find code that gets slower (or hungrier for memory) much faster than it should
 | ✅ | **sentence-transformers** (Hugging Face)<br><sub>IR evaluator memory</sub> | **20.6 GB → 5.5 GB**<br><sub>real NQ data, 32k queries; measured on the first version of the PR</sub> | ![merged](badges/pr-4148-merged.svg) <br><sub>Merged by the maintainer, who refined it further · [PR #4148](https://github.com/huggingface/sentence-transformers/pull/4148)</sub> |
 | ✅ | **OmegaConf** (config library under Hydra)<br><sub>`OmegaConf.missing_keys()`</sub> | **Correctness fix**<br><sub>keys containing `.` or `[ ]` were reported with wrong paths, so two missing keys could merge into one</sub> | ![fixed](badges/fixed-1423-maintainer.svg) <br><sub>Reported by me, fixed by the maintainer the next day · [issue #1423](https://github.com/hydra-ecosystem/omegaconf/issues/1423) · [fix #1428](https://github.com/hydra-ecosystem/omegaconf/pull/1428)</sub> |
 | ✅ | **FAISS** (Meta)<br><sub>exact k-NN search called inside a parallel region</sub> | **Silent wrong-results fix**<br><sub>with few queries and a large index, search returned wrong neighbours (nearest distance 0 instead of 4.29); in Meta's own benchmark an IVF-Flat search found 0% of the correct neighbours before the fix, 54% after (the normal level for that setting)</sub> | ![fixed](badges/fixed-5702-meta.svg) <br><sub>Reported by me, fixed by Meta · Meta's regression test cites my report · [issue #5702](https://github.com/facebookresearch/faiss/issues/5702) · [fix #5824](https://github.com/facebookresearch/faiss/pull/5824) · [test](https://github.com/facebookresearch/faiss/commit/8e5843c)</sub> |
+| ✅ | **Polars** (DataFrame library)<br><sub>`scan_parquet().filter()` with arithmetic in the filter</sub> | **Silent wrong-results fix**<br><sub>since 2.1.0, one value that overflowed in the filter's arithmetic could make a whole row group be skipped, so matching rows went missing with no error</sub> | ![fixed](badges/fixed-30655-polars.svg) <br><sub>Reported by me, fixed by the maintainer, merged and not yet in a release · [issue #30655](https://github.com/pola-rs/polars/issues/30655) · [fix #30669](https://github.com/pola-rs/polars/pull/30669)</sub> |
 | ✅ | **Hugging Face tokenizers** (v1)<br><sub>loading `ai4bharat/IndicBERTv2-MLM-only`</sub> | **Crash fix**<br><sub>an Indian-language model (25k downloads a month) worked in 0.23.3 but failed on v1 with "keys must not contain NULL", because its vocabulary has NUL-byte tokens</sub> | ![fixed](badges/fixed-2660-hf.svg) <br><sub>Reported by me, fixed by the maintainer the next day · [issue #2660](https://github.com/huggingface/tokenizers/issues/2660) · [fix #2661](https://github.com/huggingface/tokenizers/pull/2661)</sub> |
 | 🐞 | **uvicorn** (FastAPI's server)<br><sub>new zttp HTTP engine</sub> | **Crash fix**<br><sub>`HEAD` requests with non-ASCII URLs got no response; found by differential fuzzing</sub> | ![open](badges/pr-3201.svg) <br><sub>Bug from the day before, reported with a fix · [PR #3201](https://github.com/Kludex/uvicorn/pull/3201)</sub> |
 | 🧮 | **ONNX** (Linux Foundation AI)<br><sub>reference evaluator, `ReduceSumSquare`</sub> | **Correctness fix**<br><sub>32-bit integer input came back as 64-bit, against the spec; found by differential fuzzing</sub> | ![open](badges/pr-8600.svg) <br><sub>Fix with tests · [PR #8600](https://github.com/onnx/onnx/pull/8600)</sub> |
